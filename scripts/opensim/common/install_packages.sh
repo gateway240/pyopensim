@@ -68,6 +68,8 @@ detect_platform() {
         echo "apt"
     elif command -v brew >/dev/null 2>&1; then
         echo "brew"
+    elif command -v pacman >/dev/null 2>&1; then
+        echo "pacman"
     else
         echo "unknown"
     fi
@@ -118,6 +120,15 @@ install_linux_packages() {
                 echo "Warning: Cannot install packages - no sudo access and not running as root"
                 return 1
             fi
+            ;;
+        pacman)
+            # Try to install packages, allowing some to fail
+            for package in "${packages[@]}"; do
+                echo "Installing $package..."
+                if ! sudo pacman -Sy "$package" 2>/dev/null; then
+                    echo "Warning: Failed to install $package, continuing..."
+                fi
+            done
             ;;
         *)
             echo "Unsupported package manager: $manager"
@@ -180,7 +191,7 @@ main() {
     echo "Detected platform: $platform"
 
     case "$platform" in
-        apk|dnf|yum|apt)
+        apk|dnf|yum|apt|pacman)
             # Read packages from YAML
             local packages=($(get_packages "$platform"))
 
@@ -202,6 +213,12 @@ main() {
             elif [ "$platform" = "apt" ]; then
                 for package in "${packages[@]}"; do
                     if ! dpkg -l | grep -q "^ii  $package\(:\|[[:space:]]\)" 2>/dev/null; then
+                        missing_packages+=("$package")
+                    fi
+                done
+            elif [ "$platform" = "pacman" ]; then
+                for package in "${packages[@]}"; do
+                    if ! pacman -Q "$package" >/dev/null 2>&1; then
                         missing_packages+=("$package")
                     fi
                 done

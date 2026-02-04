@@ -116,6 +116,31 @@ linux:
     - bison
     - byacc
     - linux-headers
+  # Arch Linux using pacman
+  pacman:
+    - autoconf
+    - automake
+    - base-devel
+    - blas
+    - bison
+    - byacc
+    - cmake
+    - doxygen
+    - freeglut
+    - gcc-fortran
+    - glu
+    - git
+    - lapack
+    - libtool
+    - libxi
+    - libxmu
+    - openssl
+    - pcre
+    - pcre2
+    - patchelf
+    - pkg-config
+    - python-numpy
+    - python3
 
 macos:
   # macOS using Homebrew
