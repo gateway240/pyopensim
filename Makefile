@@ -23,8 +23,8 @@ help: ## Show this help message
 
 check-deps: ## Check if system dependencies are available
 	@echo "Checking system dependencies..."
-	@git --version >nul 2>&1 || (echo git is required but not installed && exit 1)
-	@cmake --version >nul 2>&1 || (echo cmake is required but not installed)	
+	@git --version > /dev/null 2>&1 || (echo git is required but not installed && exit 1)
+	@cmake --version > /dev/null 2>&1 || (echo cmake is required but not installed)	
 	@echo "All required system dependencies are available"
 
 setup-opensim: ## Setup OpenSim dependencies if needed
@@ -64,7 +64,7 @@ ifeq ($(PLATFORM),windows)
 	@if exist dist rmdir /s /q dist
 	@if exist *.egg-info rmdir /s /q *.egg-info
 	@for /d /r . %%d in (__pycache__) do @if exist "%%d" rmdir /s /q "%%d"
-	@del /s /q *.pyc 2>nul || exit 0
+	@del /s /q *.pyc 2>null|| exit 0
 else
 	rm -rf build/cp*
 	rm -rf dist/
@@ -79,7 +79,7 @@ ifeq ($(PLATFORM),windows)
 	@if exist dist rmdir /s /q dist
 	@if exist *.egg-info rmdir /s /q *.egg-info
 	@for /d /r . %%d in (__pycache__) do @if exist "%%d" rmdir /s /q "%%d"
-	@del /s /q *.pyc 2>nul || exit 0
+	@del /s /q *.pyc 2>null|| exit 0
 else
 	rm -rf build/
 	rm -rf dist/
